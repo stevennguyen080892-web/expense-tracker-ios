@@ -8,7 +8,7 @@ A local-first expense tracker built with **SwiftUI + MVVM**, **SwiftData** for o
 | Language | Swift 5.9+, SwiftUI, Observation (`@Observable`) |
 | Storage | SwiftData (device), Cloud Firestore (cloud) |
 | Auth | Firebase Authentication — email / password |
-| Project | Generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen), Firebase via Swift Package Manager |
+| Project | Xcode project generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (committed), Firebase via Swift Package Manager |
 
 ---
 
@@ -26,36 +26,48 @@ A local-first expense tracker built with **SwiftUI + MVVM**, **SwiftData** for o
 ## Requirements
 
 - Xcode 15.3+ (Xcode 16 recommended)
-- iOS 17 simulator or device
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
-- A Firebase project (free Spark plan is enough)
+- iOS 17+ simulator or device
 
-## Setup & run
+## Run (no setup needed)
 
-1. **Clone**
-   ```bash
-   git clone https://github.com/stevennguyen080892-web/expense-tracker-ios.git
-   cd expense-tracker-ios
-   ```
-2. **Create a Firebase project** at <https://console.firebase.google.com>
-   - *Build → Authentication → Sign-in method*: enable **Email/Password**.
-   - *Build → Firestore Database*: create a database (production mode).
-   - *Firestore → Rules*: paste the content of [`firestore.rules`](firestore.rules) and publish
-     (or `firebase deploy --only firestore:rules` with the Firebase CLI).
-   - *Project settings → Add app → iOS*, bundle id `com.tamnguyen.expensetracker`
-     (or change `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`).
-3. **Add the config file**: download `GoogleService-Info.plist` and put it in
-   `ExpenseTracker/Resources/GoogleService-Info.plist` (it is git-ignored).
-4. **Generate and open the project**
-   ```bash
-   xcodegen generate
-   open ExpenseTracker.xcodeproj
-   ```
-   Xcode resolves the Firebase package on first open.
-5. Select the **ExpenseTracker** scheme and an iOS 17+ simulator, then **Run** (⌘R).
+```bash
+git clone https://github.com/stevennguyen080892-web/expense-tracker-ios.git
+cd expense-tracker-ios
+open ExpenseTracker.xcodeproj
+```
+
+1. Wait for Xcode to resolve the Firebase package (first open only).
+   If it fails: *File → Packages → Resolve Package Versions*.
+2. Select the **ExpenseTracker** scheme and an iOS 17+ simulator, then **Run** (⌘R).
+3. Tap **Sign Up** to create an account with any email and password.
+
+The Xcode project and a demo `GoogleService-Info.plist` are committed so the app runs right after cloning,
+against a demo Firebase project. A Firebase API key identifies the project and is not a secret:
+access is enforced by the [Firestore security rules](firestore.rules), which only let each user read and write their own data.
+
+> To run on a physical device, choose your own team in *Signing & Capabilities* (and a unique bundle id if needed).
+
+### Use your own Firebase project (optional)
+
+1. At <https://console.firebase.google.com> create a project, then:
+   - *Authentication → Sign-in method*: enable **Email/Password**.
+   - *Firestore Database*: create a database (production mode).
+   - *Firestore → Rules*: paste [`firestore.rules`](firestore.rules) and publish.
+   - *Project settings → Add app → iOS*, bundle id `com.tamnguyen.expensetracker`.
+2. Replace `ExpenseTracker/Resources/GoogleService-Info.plist` with the downloaded file and rebuild.
 
 > Without `GoogleService-Info.plist` the app still launches and shows a setup screen instead of crashing.
 > No backend deployment is needed: Firebase is the backend.
+
+### Regenerating the Xcode project (optional)
+
+The project is generated from [`project.yml`](project.yml) with [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Only needed after adding/removing files or changing build settings:
+
+```bash
+brew install xcodegen
+xcodegen generate
+```
 
 ### Run the tests
 
