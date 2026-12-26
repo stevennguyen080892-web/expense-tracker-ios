@@ -1,0 +1,17 @@
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
+
+# SPM
+.build/
+.swiftpm/
+
+# Firebase config (each developer uses their own project)
+GoogleService-Info.plist
+
+# macOS
+.DS_Store
