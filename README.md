@@ -34,7 +34,8 @@ A local-first expense tracker built with **SwiftUI + MVVM**, **SwiftData** for o
 
 1. **Clone**
    ```bash
-   git clone <repo-url> && cd ExpenseTracker
+   git clone https://github.com/stevennguyen080892-web/expense-tracker-ios.git
+   cd expense-tracker-ios
    ```
 2. **Create a Firebase project** at <https://console.firebase.google.com>
    - *Build → Authentication → Sign-in method*: enable **Email/Password**.
