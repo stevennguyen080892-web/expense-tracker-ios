@@ -41,7 +41,7 @@ A local-first expense tracker built with **SwiftUI + MVVM**, **SwiftData** for o
    - *Build → Firestore Database*: create a database (production mode).
    - *Firestore → Rules*: paste the content of [`firestore.rules`](firestore.rules) and publish
      (or `firebase deploy --only firestore:rules` with the Firebase CLI).
-   - *Project settings → Add app → iOS*, bundle id `com.example.expensetracker`
+   - *Project settings → Add app → iOS*, bundle id `com.tamnguyen.expensetracker`
      (or change `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`).
 3. **Add the config file**: download `GoogleService-Info.plist` and put it in
    `ExpenseTracker/Resources/GoogleService-Info.plist` (it is git-ignored).
@@ -171,9 +171,11 @@ Both timestamps are **server** timestamps, so device clock differences cannot ma
 Manual checklist used on simulators (iPhone SE, iPhone 15 Pro Max, iPad Air) in portrait and landscape:
 airplane mode → add/edit/delete → turn network on → prompt → sync → verify in Firestore console; second simulator with the same account sees changes on refresh; sign out / sign in again keeps data; Dynamic Type XXL; VoiceOver labels.
 
-## Screenshots / demo
+## Screenshots
 
-> Add screenshots or a short screen recording here, e.g. `docs/login.png`, `docs/list.png`, `docs/form.png`, `docs/ipad-landscape.png`, `docs/offline-sync.gif`.
+| Sign in | Expenses | New expense | Sort & filter |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/1-login.png" width="200" alt="Sign in screen"> | <img src="docs/screenshots/2-expenses.png" width="200" alt="Expense list grouped by month with total"> | <img src="docs/screenshots/3-new-expense.png" width="200" alt="New expense form"> | <img src="docs/screenshots/4-sort-filter.png" width="200" alt="Sort and filter sheet"> |
 
 ## Known limitations & possible next steps
 
